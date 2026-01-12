@@ -12,13 +12,19 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int opc, horas;
-        String nom,universidad,carrera,cedula,tesis,especialidad;
+        int opc = 0, horas;
+        String nom, universidad, carrera, cedula, tesis, especialidad;
         List<Persona> perso = new ArrayList<Persona>();
-        do{
+        do {
             menu();
-            opc = Integer.parseInt(sc.nextLine());
-            switch (opc){
+
+            try {
+                opc = Integer.parseInt(sc.nextLine());
+            } catch (NumberFormatException e) {
+                opc = -1;
+            }
+
+            switch (opc) {
                 case 1: {
                     System.out.println("-------LISTADO-------");
                     listarAlumnosPregrado(perso);
@@ -29,55 +35,65 @@ public class Main {
                 }
                 case 2: {
                     System.out.println("Ingrese el nombre");
-                    nom=sc.nextLine();
+                    nom = sc.nextLine();
                     System.out.println("Ingrese la cedula");
-                    cedula=sc.nextLine();
+                    cedula = sc.nextLine();
                     if (existeCedula(perso, cedula)) {
                         System.out.println("La cedula ya existe");
                         pausa();
                         break;
                     }
                     System.out.println("Ingrese la universidad");
-                    universidad=sc.nextLine();
+                    universidad = sc.nextLine();
                     System.out.println("Ingrese la carrera");
-                    carrera=sc.nextLine();
-                    perso.add(new AlumnoPregrado(nom,cedula,universidad,carrera));
+                    carrera = sc.nextLine();
+                    perso.add(new AlumnoPregrado(nom, cedula, universidad, carrera));
                     pausa();
                     break;
                 }
                 case 3: {
                     System.out.println("Ingrese el nombre");
-                    nom=sc.nextLine();
+                    nom = sc.nextLine();
                     System.out.println("Ingrese la cedula");
-                    cedula=sc.nextLine();
+                    cedula = sc.nextLine();
                     if (existeCedula(perso, cedula)) {
                         System.out.println("La cedula ya existe");
                         pausa();
                         break;
                     }
                     System.out.println("Ingrese la universidad");
-                    universidad=sc.nextLine();
+                    universidad = sc.nextLine();
                     System.out.println("Ingrese la tesis");
-                    tesis=sc.nextLine();
-                    perso.add(new AlumnoMagister(nom,cedula,universidad,tesis));
+                    tesis = sc.nextLine();
+                    perso.add(new AlumnoMagister(nom, cedula, universidad, tesis));
                     pausa();
                     break;
                 }
                 case 4: {
                     System.out.println("Ingrese el nombre");
-                    nom=sc.nextLine();
+                    nom = sc.nextLine();
                     System.out.println("Ingrese la cedula");
-                    cedula=sc.nextLine();
+                    cedula = sc.nextLine();
                     if (existeCedula(perso, cedula)) {
                         System.out.println("La cedula ya existe");
                         pausa();
                         break;
                     }
                     System.out.println("Ingrese la especialidad");
-                    especialidad=sc.nextLine();
+                    especialidad = sc.nextLine();
                     System.out.println("Ingrese las horas");
-                    horas=Integer.parseInt(sc.nextLine());;
-                    perso.add(new ProfesorHora(nom,cedula,especialidad,horas));
+
+                    try {
+                        horas = Integer.parseInt(sc.nextLine());
+                        if (horas < 0) {
+                            System.out.println("Error: las horas no pueden ser negativas.");
+                        } else {
+                            perso.add(new ProfesorHora(nom, cedula, especialidad, horas));
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Error: las horas deben ser un numero entero valido.");
+                    }
+
                     pausa();
                     break;
                 }
@@ -104,8 +120,9 @@ public class Main {
                     System.out.println("No es una opcion valida");
                 }
             }
-        } while(opc != 8);
+        } while (opc != 8);
     }
+
     public static void menu() {
         System.out.println("\n========MENU========");
         System.out.println("1. Mostrar listado");
@@ -119,48 +136,49 @@ public class Main {
         System.out.println("Ingrese una opcion: ");
     }
 
-    public static void listarAlumnosPregrado(List<Persona> perso){
+    public static void listarAlumnosPregrado(List<Persona> perso) {
         System.out.println("====ALUMNOS DE PREGRADO====");
 
-        for(Persona p : perso){
-            if (p instanceof AlumnoPregrado){
-                System.out.println("-"+p);
+        for (Persona p : perso) {
+            if (p instanceof AlumnoPregrado) {
+                System.out.println("-" + p);
             }
         }
     }
 
-    public static void listarAlumnosMagister(List<Persona> perso){
+    public static void listarAlumnosMagister(List<Persona> perso) {
         System.out.println("====ALUMNOS DE MAESTRIA====");
 
-        for(Persona p : perso){
-            if (p instanceof AlumnoMagister){
-                System.out.println("-"+p);
+        for (Persona p : perso) {
+            if (p instanceof AlumnoMagister) {
+                System.out.println("-" + p);
             }
         }
     }
 
-    public static void listarProfes(List<Persona> perso){
+    public static void listarProfes(List<Persona> perso) {
         System.out.println("====PROFESORES====");
 
-        for(Persona p : perso){
-            if (p instanceof ProfesorHora){
-                System.out.println("-"+p);
+        for (Persona p : perso) {
+            if (p instanceof ProfesorHora) {
+                System.out.println("-" + p);
             }
         }
     }
 
-    public static void listarProfesores(List<Persona> perso){
+    public static void listarProfesores(List<Persona> perso) {
         System.out.println("====PROFESORES====");
-        for(Persona p: perso){
-            if (p instanceof ProfesorHora){
-                ProfesorHora ph= (ProfesorHora) p;
-                System.out.println("Nombre: "+ph.getNombre()+
-                        "\nCedula: "+ph.getCedula()+
-                        "\nHoras: "+ph.getHoras()+
-                        "\nSueldo: "+ph.getHoras()*20);
+        for (Persona p : perso) {
+            if (p instanceof ProfesorHora) {
+                ProfesorHora ph = (ProfesorHora) p;
+                System.out.println("Nombre: " + ph.getNombre() +
+                        "\nCedula: " + ph.getCedula() +
+                        "\nHoras: " + ph.getHoras() +
+                        "\nSueldo: " + ph.getHoras() * 20);
             }
         }
     }
+
     public static void pausa() {
         System.out.println("Presione enter para continuar...");
         Scanner sc = new Scanner(System.in);
@@ -168,10 +186,14 @@ public class Main {
     }
 
     public static boolean existeCedula(List<Persona> perso, String cedula) {
-        for (Persona p : perso) {
-            if (p.getCedula().equals(cedula)) {
-                return true;
+        try {
+            for (Persona p : perso) {
+                if (p.getCedula().equals(cedula)) {
+                    return true;
+                }
             }
+        } catch (NullPointerException e) {
+            System.out.println("Error: se detecto un dato nulo al validar la cedula.");
         }
         return false;
     }
